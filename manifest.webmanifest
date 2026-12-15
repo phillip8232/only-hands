@@ -1,0 +1,9 @@
+{
+  "name": "OnlyHands — On-Demand Comedy Hands",
+  "short_name": "OnlyHands",
+  "description": "The world's #1 satirical marketplace for throwing comedy hands at your friends.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5fbff",
+  "theme_color": "#00aff0"
+}

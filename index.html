@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OnlyHands — On-Demand Hands, Thrown Fresh</title>
+  <meta name="description" content="The world's #1 satirical marketplace for hiring ridiculously dramatic professionals to throw comedy hands at your friends." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet" />
+  <meta name="theme-color" content="#00aff0" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css?v=2" />
+</head>
+<body>
+  <!-- Shared crisp SVG symbol library (zero emoji tofu on any OS) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="ico-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2" />
+      <path d="M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2" />
+      <path d="M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8" />
+      <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+    </symbol>
+    <symbol id="ico-glove" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M17 10V5a1.5 1.5 0 0 0-3 0v4" />
+      <path d="M14 9V3.5a1.5 1.5 0 0 0-3 0V9" />
+      <path d="M11 9.5V5a1.5 1.5 0 0 0-3 0v7" />
+      <path d="M17 8.5a1.5 1.5 0 1 1 3 0V14a6 6 0 0 1-6 6H9.5a4.5 4.5 0 0 1-3.5-1.7L3.5 15a1.5 1.5 0 0 1 2.3-1.9L8 15" />
+      <path d="M8 21h9" />
+    </symbol>
+    <symbol id="ico-jazz" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M7 14V7m3 6V5m3 8V7m3 7V9" />
+      <path d="M7 14c0 4 2.5 6 5 6s5-2 5-6" />
+      <path d="M3 5l1.5 1.5M21 5l-1.5 1.5M12 2v1.5" />
+    </symbol>
+    <symbol id="ico-clap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M11 19l-5-5a2 2 0 0 1 2.8-2.8L11 13.4l5.2-5.2a2 2 0 1 1 2.8 2.8L13 17" />
+      <path d="M5 7l2 1M9 3l1 2M15 3l-1 2" />
+      <path d="M8 20h8" />
+    </symbol>
+    <symbol id="ico-foam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 11V4a2 2 0 1 1 4 0v7" />
+      <path d="M14 9a2 2 0 0 1 4 0v5a6 6 0 0 1-6 6h-2a5 5 0 0 1-5-5v-3a2 2 0 0 1 4 0" />
+      <circle cx="12" cy="15" r="1.2" fill="currentColor" />
+    </symbol>
+    <symbol id="ico-crown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 18h18l-2-11-4.5 4.5L12 5l-2.5 6.5L5 7l-2 11z" />
+      <path d="M5 21h14" />
+    </symbol>
+    <symbol id="ico-scooter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="6" cy="17" r="3" />
+      <circle cx="18" cy="17" r="3" />
+      <path d="M9 17h6l2-9h-3" />
+      <path d="M6 14l4-5h4" />
+    </symbol>
+    <symbol id="ico-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M13 2L4 14h7l-1 8 10-12h-7l0-8z" />
+    </symbol>
+    <symbol id="ico-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 6L9 17l-5-5" />
+    </symbol>
+    <symbol id="ico-volume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+      <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+      <path d="M19 5a9 9 0 0 1 0 14" />
+    </symbol>
+  </svg>
+
+  <div class="top-ribbon">
+    NEW: <span>Express Victorian Glove Dispatch</span> now live in 19 cities — Use code <span>CATCHTHESE</span> for 0% off (it's a joke site)
+  </div>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand" aria-label="OnlyHands Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22"><use href="#ico-hand" /></svg>
+        </span>
+        <span>Only<span class="brand-accent">Hands</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#menu">Hand Menu</a>
+        <a href="#simulator">Free Simulator</a>
+        <a href="#throwers">Verified Throwers</a>
+        <a href="#order">Order Builder</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#simulator" class="btn btn-ghost">Try Demo</a>
+        <a href="#order" class="btn btn-primary">Throw Hands Now</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill-badge">
+            <span class="pill-dot"></span>
+            100% Free-Range, Artisanal Slapstick Satire
+          </div>
+          <h1>
+            Pay to have <span class="highlight">hands thrown</span> at someone who earned them.
+          </h1>
+          <p class="hero-sub">
+            Did your roommate eat your labeled leftovers? Did Kevin "reply all" again? Dispatch a certified professional to deliver dramatic Victorian glove challenges, aggressive jazz hands, or devastatingly sarcastic slow claps in under 45 minutes.
+          </p>
+          <div class="hero-ctas">
+            <a href="#order" class="btn btn-primary btn-lg">Dispatch Hands Now →</a>
+            <a href="#simulator" class="btn btn-secondary btn-lg">
+              <svg width="18" height="18"><use href="#ico-hand" /></svg>
+              Test Throw Simulator
+            </a>
+          </div>
+          <div class="hero-proof">
+            <div class="avatar-stack" aria-hidden="true">
+              <span class="avatar-chip" style="color: var(--blue-dark);"><svg width="18" height="18"><use href="#ico-glove" /></svg></span>
+              <span class="avatar-chip" style="color: #0284c7;"><svg width="18" height="18"><use href="#ico-clap" /></svg></span>
+              <span class="avatar-chip" style="color: #e11d48;"><svg width="18" height="18"><use href="#ico-jazz" /></svg></span>
+              <span class="avatar-chip" style="color: #d97706;"><svg width="18" height="18"><use href="#ico-foam" /></svg></span>
+            </div>
+            <div>
+              <strong>4.98 / 5 stars</strong> from 14,200+ delightfully petty subscribers
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="float-toast top-left">
+            <div class="toast-icon" style="color: var(--blue-dark);">
+              <svg width="20" height="20"><use href="#ico-glove" /></svg>
+            </div>
+            <div>
+              <div class="toast-title">Glove Slap Dispatched</div>
+              <div class="toast-meta">To "Brad who spoiled the finale" • 1m ago</div>
+            </div>
+          </div>
+
+          <div class="hero-frame">
+            <img src="assets/hero-glove.jpg" alt="A pristine white Victorian silk glove floating dramatically above a gleaming chrome serving platter" />
+          </div>
+
+          <div class="float-toast bottom-right">
+            <div class="toast-icon" style="color: var(--blue-dark);">
+              <svg width="20" height="20"><use href="#ico-scooter" /></svg>
+            </div>
+            <div>
+              <div class="toast-title">ETA: 4 mins away</div>
+              <div class="toast-meta">Both Left &amp; Right Hands Warmed Up</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Metrics Strip -->
+    <section class="metrics-strip" aria-label="Platform Statistics">
+      <div class="container metrics-grid">
+        <div>
+          <div class="metric-value" id="statHands">48,291</div>
+          <div class="metric-label">Hands Thrown This Week</div>
+        </div>
+        <div>
+          <div class="metric-value">99.8<span>%</span></div>
+          <div class="metric-label">Theatrical Palm Accuracy</div>
+        </div>
+        <div>
+          <div class="metric-value">14<span> min</span></div>
+          <div class="metric-label">Avg. Wrist-Warmup Time</div>
+        </div>
+        <div>
+          <div class="metric-value">0</div>
+          <div class="metric-label">Actual Bruises (100% Comedy)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hand Menu -->
+    <section class="section" id="menu">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">The Hand Menu</span>
+          <h2>Curated hands for every level of pettiness.</h2>
+          <p>Choose your preferred choreography. Every tier includes certified wrist-stretching, melodramatic eye contact, and a complimentary polite bow afterward.</p>
+        </div>
+
+        <div class="menu-grid">
+          <article class="menu-card">
+            <div class="menu-card-top">
+              <div class="menu-emoji" style="color: var(--blue-dark);"><svg width="28" height="28"><use href="#ico-hand" /></svg></div>
+              <div class="menu-price">$4.99<small>per fakeout</small></div>
+            </div>
+            <h3>The "Too Slow" High-Five</h3>
+            <p class="menu-desc">Our specialist sprints up with infectious warmth, shouts "UP TOP!", yanks their hand away at the last millisecond, and slicks their hair back.</p>
+            <div class="menu-tags">
+              <span class="tag">ETA: 20 min</span>
+              <span class="tag">Ego Damage: Mild</span>
+            </div>
+            <button class="btn btn-secondary select-tier-btn" data-tier="too-slow">Select This Hand</button>
+          </article>
+
+          <article class="menu-card popular">
+            <span class="popular-ribbon">Most Popular</span>
+            <div class="menu-card-top">
+              <div class="menu-emoji" style="color: var(--blue-dark);"><svg width="28" height="28"><use href="#ico-glove" /></svg></div>
+              <div class="menu-price">$14.99<small>silk glove incl.</small></div>
+            </div>
+            <h3>Victorian Silk Glove Challenge</h3>
+            <p class="menu-desc">Delivered in full 1890s regalia. Features a crisp white silk glove tap and an echoing declaration: "You have besmirched the group chat!"</p>
+            <div class="menu-tags">
+              <span class="tag">ETA: 30 min</span>
+              <span class="tag">Peak Melodrama</span>
+            </div>
+            <button class="btn btn-primary select-tier-btn" data-tier="victorian">Select This Hand</button>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-card-top">
+              <div class="menu-emoji" style="color: #e11d48;"><svg width="28" height="28"><use href="#ico-jazz" /></svg></div>
+              <div class="menu-price">$29.99<small>3-person squad</small></div>
+            </div>
+            <h3>Surprise Jazz-Hands Ambush</h3>
+            <p class="menu-desc">Three Broadway-trained operatives emerge from decorative shrubs to surround your target with 60 uninterrupted seconds of intense, unblinking jazz hands.</p>
+            <div class="menu-tags">
+              <span class="tag">ETA: 35 min</span>
+              <span class="tag">Max Awkwardness</span>
+            </div>
+            <button class="btn btn-secondary select-tier-btn" data-tier="jazz-hands">Select This Hand</button>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-card-top">
+              <div class="menu-emoji" style="color: #059669;"><svg width="28" height="28"><use href="#ico-clap" /></svg></div>
+              <div class="menu-price">$49.99<small>50-pair flash mob</small></div>
+            </div>
+            <h3>100-Hand Sarcastic Ovation</h3>
+            <p class="menu-desc">Perfect for someone who arrives 45 minutes late with an iced coffee. Fifty strangers rise in unison and applaud with devastating sincerity.</p>
+            <div class="menu-tags">
+              <span class="tag">ETA: 45 min</span>
+              <span class="tag">100 Total Hands</span>
+            </div>
+            <button class="btn btn-secondary select-tier-btn" data-tier="sarcastic-clap">Select This Hand</button>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-card-top">
+              <div class="menu-emoji" style="color: #dc2626;"><svg width="28" height="28"><use href="#ico-foam" /></svg></div>
+              <div class="menu-price">$79.99<small>giant foam duo</small></div>
+            </div>
+            <h3>The Giant Foam-Finger Duel</h3>
+            <p class="menu-desc">Two deadpan athletes in matching tracksuits toss your target a spare giant foam finger and stage an epic slow-motion foam duel in the parking lot.</p>
+            <div class="menu-tags">
+              <span class="tag">ETA: 40 min</span>
+              <span class="tag">Crowd Pleaser</span>
+            </div>
+            <button class="btn btn-secondary select-tier-btn" data-tier="foam-duel">Select This Hand</button>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-card-top">
+              <div class="menu-emoji" style="color: #d97706;"><svg width="28" height="28"><use href="#ico-crown" /></svg></div>
+              <div class="menu-price">$199.99<small>VIP enterprise</small></div>
+            </div>
+            <h3>The Full "Catch These Hands" Box</h3>
+            <p class="menu-desc">Every single hand in our catalog back-to-back, a framed Certificate of Hands Caught, a wind machine, and a dramatic narrator with a megaphone.</p>
+            <div class="menu-tags">
+              <span class="tag">VIP Dispatch</span>
+              <span class="tag">4K Slow-Mo</span>
+            </div>
+            <button class="btn btn-secondary select-tier-btn" data-tier="vip-box">Select This Hand</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Interactive Simulator -->
+    <section class="section section-alt" id="simulator">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Interactive Test Range</span>
+          <h2>Try throwing hands before you buy.</h2>
+          <p>Enter any name below, pick your comedy hand style, and click the target (or mash the button) to test our proprietary Palm Physics Engine™.</p>
+        </div>
+
+        <div class="simulator-shell">
+          <div class="sim-controls">
+            <div>
+              <label for="simTargetInput">Target's Name</label>
+              <input id="simTargetInput" class="text-input" type="text" value="Kevin from Accounting" maxlength="38" placeholder="e.g. My Roommate Dave" />
+            </div>
+
+            <div>
+              <label>Select Hand Style</label>
+              <div class="weapon-grid" id="weaponGrid">
+                <button type="button" class="weapon-btn active" data-weapon="glove"><svg width="18" height="18" style="color:#0088cc"><use href="#ico-glove" /></svg> Silk Glove</button>
+                <button type="button" class="weapon-btn" data-weapon="palm"><svg width="18" height="18" style="color:#0284c7"><use href="#ico-hand" /></svg> Classic Palm</button>
+                <button type="button" class="weapon-btn" data-weapon="jazz"><svg width="18" height="18" style="color:#e11d48"><use href="#ico-jazz" /></svg> Jazz Hands</button>
+                <button type="button" class="weapon-btn" data-weapon="clap"><svg width="18" height="18" style="color:#059669"><use href="#ico-clap" /></svg> Slow Clap</button>
+                <button type="button" class="weapon-btn" data-weapon="foam"><svg width="18" height="18" style="color:#dc2626"><use href="#ico-foam" /></svg> Foam Finger</button>
+                <button type="button" class="weapon-btn" data-weapon="italian"><svg width="18" height="18" style="color:#d97706"><use href="#ico-spark" /></svg> Mamma Mia</button>
+              </div>
+            </div>
+
+            <button type="button" id="throwBtn" class="btn btn-coral btn-lg">
+              <svg width="18" height="18"><use href="#ico-spark" /></svg>
+              THROW HANDS!
+            </button>
+
+            <div style="font-size: 0.82rem; color: var(--ink-muted); line-height: 1.5;">
+              <strong>Pro Tip:</strong> Click directly inside the arena or press <kbd style="padding: 0.1rem 0.4rem; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff;">Space</kbd> while focused on the stage to chain combos!
+            </div>
+          </div>
+
+          <div class="sim-stage-wrap">
+            <div class="sim-hud">
+              <div class="dignity-wrap">
+                <div class="dignity-label">
+                  <span>Target's Remaining Dignity</span>
+                  <span id="dignityText">100%</span>
+                </div>
+                <div class="dignity-bar">
+                  <div class="dignity-fill" id="dignityFill"></div>
+                </div>
+              </div>
+              <div class="hud-pills">
+                <span class="combo-pill" id="comboBadge">0 Hands Caught</span>
+                <button type="button" class="mute-btn" id="muteBtn" aria-pressed="false">SFX: On</button>
+              </div>
+            </div>
+
+            <div class="arena" id="simArena" role="button" tabindex="0" aria-label="Click to throw a comedy hand at the target">
+              <div class="target-dummy" id="targetDummy">
+                <div class="target-face" id="targetFace"></div>
+                <div class="target-name" id="targetDisplayName">Kevin from Accounting</div>
+                <div class="target-quote" id="targetQuote">"I don't see what the big deal is about microwaving tilapia."</div>
+              </div>
+              <div class="arena-hint">Click anywhere on the stage to launch hands</div>
+            </div>
+
+            <div class="sim-footer">
+              <button type="button" class="btn btn-secondary" id="resetSimBtn">↺ Restore Dignity</button>
+              <button type="button" class="btn btn-ghost" id="copyReceiptBtn">Copy Petty Receipt</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Verified Throwers Roster -->
+    <section class="section" id="throwers">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Verified Creators</span>
+          <h2>Meet our top-rated Hand-Throwers.</h2>
+          <p>Every specialist on OnlyHands is background-checked for impeccable comedic timing, wrist flexibility, and unwavering deadpan commitment.</p>
+        </div>
+
+        <div class="roster-grid">
+          <article class="creator-card">
+            <div class="creator-media">
+              <span class="creator-status"><span class="status-dot"></span> Online • Glove Ironed</span>
+              <img src="assets/thrower-victorian.jpg" alt="Lord Bartholomew IV wearing a monocle and velvet jacket holding a white silk glove" />
+            </div>
+            <div class="creator-body">
+              <div class="creator-name-row">
+                <h3>Lord Bartholomew IV</h3>
+                <span class="verified-badge" title="Verified Thrower">✓</span>
+              </div>
+              <div class="creator-handle">@sir_gloveslap</div>
+              <p class="creator-bio">Specializes in 1890s theatrical challenges, dramatic eyebrow raises, and calling people "knave" in Starbucks drive-thrus.</p>
+              <div class="creator-stats">
+                <span>★ 4.99 (1,420)</span>
+                <span>2,840 Glove Slaps</span>
+              </div>
+              <button type="button" class="btn btn-secondary book-thrower-btn" data-thrower="Lord Bartholomew IV (@sir_gloveslap)" data-tier="victorian">Request Bartholomew</button>
+            </div>
+          </article>
+
+          <article class="creator-card">
+            <div class="creator-media">
+              <span class="creator-status"><span class="status-dot"></span> Online • Stretching</span>
+              <img src="assets/thrower-foam.jpg" alt="Coach Chad Two-Foams striking a serious martial arts stance wearing two giant red foam sports hands" />
+            </div>
+            <div class="creator-body">
+              <div class="creator-name-row">
+                <h3>Coach Chad "Two-Foams"</h3>
+                <span class="verified-badge" title="Verified Thrower">✓</span>
+              </div>
+              <div class="creator-handle">@number1hands</div>
+              <p class="creator-bio">Undefeated foam-finger martial artist. Never breaks character. Brings his own portable stadium airhorn for dramatic entrances.</p>
+              <div class="creator-stats">
+                <span>★ 4.96 (3,108)</span>
+                <span>6,216 Foam Duels</span>
+              </div>
+              <button type="button" class="btn btn-secondary book-thrower-btn" data-thrower="Coach Chad 'Two-Foams' (@number1hands)" data-tier="foam-duel">Request Coach Chad</button>
+            </div>
+          </article>
+
+          <article class="creator-card">
+            <div class="creator-media">
+              <span class="creator-status"><span class="status-dot"></span> Silently Waiting</span>
+              <!-- Bespoke comedic SVG portrait for Jean-Luc Le Mime (padded viewBox so beret never clips) -->
+              <svg viewBox="0 -24 400 424" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustrated portrait of Jean-Luc Le Mime doing jazz hands">
+                <defs>
+                  <linearGradient id="mimeBg" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#c8ecff" />
+                    <stop offset="100%" stop-color="#eef9ff" />
+                  </linearGradient>
+                </defs>
+                <rect x="0" y="-24" width="400" height="424" fill="url(#mimeBg)" />
+                <circle cx="200" cy="215" r="145" fill="#ffffff" opacity="0.55" />
+                <!-- Striped shirt -->
+                <path d="M95 400 C105 315 145 290 200 290 C255 290 295 315 305 400 Z" fill="#0f172a" />
+                <rect x="115" y="320" width="170" height="12" rx="6" fill="#ffffff" />
+                <rect x="106" y="350" width="188" height="12" rx="6" fill="#ffffff" />
+                <rect x="98" y="380" width="204" height="12" rx="6" fill="#ffffff" />
+                <!-- Red scarf -->
+                <path d="M168 288 Q200 315 232 288 L224 316 Q200 328 176 316 Z" fill="#ff4d6d" />
+                <!-- Neck & Face -->
+                <rect x="182" y="255" width="36" height="40" rx="14" fill="#ffffff" stroke="#062840" stroke-width="4" />
+                <ellipse cx="200" cy="198" rx="64" ry="72" fill="#ffffff" stroke="#062840" stroke-width="4.5" />
+                <!-- Beret -->
+                <path d="M126 150 C124 102 205 82 265 116 C282 126 276 150 254 152 C216 142 164 144 126 150 Z" fill="#062840" />
+                <path d="M196 98 L204 84" stroke="#062840" stroke-width="6" stroke-linecap="round" />
+                <!-- Expressive mime eyes & eyebrows -->
+                <path d="M162 175 Q176 163 188 175" fill="none" stroke="#062840" stroke-width="4" stroke-linecap="round" />
+                <path d="M212 175 Q224 163 238 175" fill="none" stroke="#062840" stroke-width="4" stroke-linecap="round" />
+                <circle cx="176" cy="195" r="7" fill="#062840" />
+                <circle cx="224" cy="195" r="7" fill="#062840" />
+                <path d="M176 209 L176 221" stroke="#00aff0" stroke-width="4" stroke-linecap="round" />
+                <circle cx="158" cy="219" r="8" fill="#ffb3c1" opacity="0.7" />
+                <circle cx="242" cy="219" r="8" fill="#ffb3c1" opacity="0.7" />
+                <!-- Smug tiny mouth -->
+                <path d="M188 235 Q200 245 212 235" fill="none" stroke="#062840" stroke-width="4" stroke-linecap="round" />
+                <!-- Left Jazz Hand -->
+                <g transform="translate(52, 198) rotate(-14)">
+                  <path d="M25 65 C18 42 12 20 20 16 C27 12 34 32 36 42 C36 22 36 4 44 4 C52 4 52 24 52 40 C55 22 60 8 68 10 C75 12 69 32 66 46 C73 34 82 24 88 30 C93 36 78 55 72 72 C66 86 35 88 25 65 Z" fill="#ffffff" stroke="#062840" stroke-width="4" stroke-linejoin="round" />
+                  <path d="M5 24 Q14 14 10 4" fill="none" stroke="#00aff0" stroke-width="4" stroke-linecap="round" />
+                  <path d="M88 14 Q98 6 95 -4" fill="none" stroke="#00aff0" stroke-width="4" stroke-linecap="round" />
+                </g>
+                <!-- Right Jazz Hand -->
+                <g transform="translate(262, 185) rotate(14)">
+                  <path d="M25 65 C18 42 12 20 20 16 C27 12 34 32 36 42 C36 22 36 4 44 4 C52 4 52 24 52 40 C55 22 60 8 68 10 C75 12 69 32 66 46 C73 34 82 24 88 30 C93 36 78 55 72 72 C66 86 35 88 25 65 Z" fill="#ffffff" stroke="#062840" stroke-width="4" stroke-linejoin="round" />
+                  <path d="M5 18 Q-4 8 2 -2" fill="none" stroke="#00aff0" stroke-width="4" stroke-linecap="round" />
+                  <path d="M90 22 Q100 14 98 2" fill="none" stroke="#00aff0" stroke-width="4" stroke-linecap="round" />
+                </g>
+              </svg>
+            </div>
+            <div class="creator-body">
+              <div class="creator-name-row">
+                <h3>Jean-Luc Le Mime</h3>
+                <span class="verified-badge" title="Verified Thrower">✓</span>
+              </div>
+              <div class="creator-handle">@silent_jazzhands</div>
+              <p class="creator-bio">Has not spoken since 2019. Will trap your nemesis inside an invisible glass box and deliver aggressive silent applause until they apologize.</p>
+              <div class="creator-stats">
+                <span>★ 5.00 (9,001)</span>
+                <span>∞ Jazz Hands</span>
+              </div>
+              <button type="button" class="btn btn-secondary book-thrower-btn" data-thrower="Jean-Luc Le Mime (@silent_jazzhands)" data-tier="jazz-hands">Request Jean-Luc</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Custom Order Builder -->
+    <section class="section section-alt" id="order">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Custom Dispatch</span>
+          <h2>Build your Hand Delivery Order.</h2>
+          <p>Customize every detail below. Zero real money is charged — this generates a live comedy dispatch tracker and an official certificate you can send to your friend.</p>
+        </div>
+
+        <div class="builder-grid">
+          <form class="builder-card" id="orderForm">
+            <div class="form-group">
+              <label for="orderTarget">Who is catching these hands?</label>
+              <input id="orderTarget" class="text-input" type="text" required value="Greg who ate my labeled yogurt" placeholder="Recipient's name or nickname" />
+            </div>
+
+            <div class="form-group">
+              <label for="orderCrime">What is their petty offense?</label>
+              <select id="orderCrime" class="select-input">
+                <option value="Ate clearly labeled office fridge food">Ate clearly labeled office fridge food</option>
+                <option value="Left me on read for 4 business days">Left me on read for 4 business days</option>
+                <option value="Spoiled the season finale in group chat">Spoiled the season finale in group chat</option>
+                <option value="Replied-All to a 400-person company email">Replied-All to a 400-person company email</option>
+                <option value="Showed up 40 mins late holding fresh iced coffee">Showed up 40 mins late holding fresh iced coffee</option>
+                <option value="Said 'let's circle back on that'">Said "let's circle back on that"</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="orderTier">Hand Package</label>
+              <select id="orderTier" class="select-input">
+                <option value="too-slow" data-price="4.99">The "Too Slow" High-Five ($4.99)</option>
+                <option value="victorian" data-price="14.99" selected>Victorian Silk Glove Challenge ($14.99)</option>
+                <option value="jazz-hands" data-price="29.99">Surprise Jazz-Hands Ambush ($29.99)</option>
+                <option value="sarcastic-clap" data-price="49.99">100-Hand Sarcastic Ovation ($49.99)</option>
+                <option value="foam-duel" data-price="79.99">Giant Foam-Finger Duel ($79.99)</option>
+                <option value="vip-box" data-price="199.99">Full "Catch These Hands" VIP Box ($199.99)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="orderThrower">Preferred Specialist</label>
+              <select id="orderThrower" class="select-input">
+                <option value="Next Available Certified Hand-Thrower">Next Available Certified Hand-Thrower (Fastest)</option>
+                <option value="Lord Bartholomew IV (@sir_gloveslap)">Lord Bartholomew IV (@sir_gloveslap)</option>
+                <option value="Coach Chad 'Two-Foams' (@number1hands)">Coach Chad 'Two-Foams' (@number1hands)</option>
+                <option value="Jean-Luc Le Mime (@silent_jazzhands)">Jean-Luc Le Mime (@silent_jazzhands)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Optional Theatrical Add-Ons</label>
+              <div class="addons-grid">
+                <label class="addon-item">
+                  <input type="checkbox" class="addon-check" data-label="Portable Wind Machine" data-price="3.99" />
+                  <span><strong>Wind Machine</strong><span class="addon-price">+$3.99</span></span>
+                </label>
+                <label class="addon-item">
+                  <input type="checkbox" class="addon-check" data-label="4K Slow-Mo Replay" data-price="5.99" />
+                  <span><strong>4K Slow-Mo Replay</strong><span class="addon-price">+$5.99</span></span>
+                </label>
+                <label class="addon-item">
+                  <input type="checkbox" class="addon-check" data-label="Note: 'You Know What You Did'" data-price="2.99" checked />
+                  <span><strong>Passive-Aggressive Note</strong><span class="addon-price">+$2.99</span></span>
+                </label>
+                <label class="addon-item">
+                  <input type="checkbox" class="addon-check" data-label="Both Left AND Right Hands" data-price="9.99" />
+                  <span><strong>Both Left &amp; Right Hands</strong><span class="addon-price">+$9.99</span></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="orderDrama">Theatrical Intensity: <span id="dramaLabel" style="color: var(--blue-primary);">Broadway Matinee</span></label>
+              <div class="range-wrap">
+                <input id="orderDrama" type="range" min="1" max="3" value="2" />
+                <div class="range-labels">
+                  <span>1. Polite Tap</span>
+                  <span>2. Broadway Matinee</span>
+                  <span>3. Oscar-Worthy Melodrama</span>
+                </div>
+              </div>
+            </div>
+          </form>
+
+          <!-- Live Receipt -->
+          <aside class="receipt-card" aria-label="Order Summary">
+            <div class="receipt-header">
+              <h3>Dispatch Ticket</h3>
+              <span class="receipt-badge">100% FAKE CHECKOUT</span>
+            </div>
+            <ul class="receipt-lines" id="receiptLines">
+              <!-- Populated by JS -->
+            </ul>
+            <div class="receipt-total">
+              <span>Play-Money Total</span>
+              <strong id="receiptTotal">$17.98</strong>
+            </div>
+            <button type="submit" form="orderForm" class="btn btn-primary btn-lg" style="width: 100%;">
+              Dispatch Comedy Hands →
+            </button>
+            <p class="receipt-note">No credit card required. No real people are slapped. Generates an instant shareable joke dispatch receipt.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Verified Drama</span>
+          <h2>Loved by senders. Confusing for recipients.</h2>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="stars">★★★★★</div>
+            <blockquote>"My brother stole my phone charger and denied it. Lord Bartholomew arrived at brunch, gently tapped him with a silk glove, and announced 'Return the USB-C, scoundrel.' Got it back in 8 minutes."</blockquote>
+            <div class="reviewer">Maya R. <span>Ordered Victorian Silk Glove Challenge</span></div>
+          </article>
+
+          <article class="review-card">
+            <div class="stars">★★★★★</div>
+            <blockquote>"Sent the 100-Hand Sarcastic Ovation to my best friend after he finally texted back three weeks late. He still talks about how aggressively polite the standing applause was."</blockquote>
+            <div class="reviewer">Devon K. <span>Ordered 100-Hand Sarcastic Ovation</span></div>
+          </article>
+
+          <article class="review-card">
+            <div class="stars">★★★★★</div>
+            <blockquote>"I was the target of a Surprise Jazz-Hands Ambush in the Target parking lot. Honestly, 10/10 choreography and zero broken eye contact. I deserved it for spoiling the finale."</blockquote>
+            <div class="reviewer">Trevor M. <span>Verified Recipient</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-alt" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Questions &amp; Answers</span>
+          <h2>Frequently Asked Palm Questions.</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Wait — is OnlyHands actually real?</summary>
+            <div class="faq-answer">No! OnlyHands is a 100% satirical joke website. No money is ever collected, no strangers are dispatched, and no real hands are thrown. It's strictly comedy and virtual slapstick.</div>
+          </details>
+          <details class="faq-item">
+            <summary>What if my target actually catches the hands?</summary>
+            <div class="faq-answer">If a recipient catches a foam finger or out-jazz-hands our specialist, company policy mandates an immediate standing ovation and a complimentary firm handshake.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Are your hands ethically sourced and free-range?</summary>
+            <div class="faq-answer">Absolutely. Every hand in our network is 100% locally attached to a trained improv comedian who moisturizes twice daily and performs thorough wrist-warmup stretches.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Can I throw hands at myself?</summary>
+            <div class="faq-answer">Yes! We call that "The Self-High-Five" and it's completely free in the Live Simulator above. Treat yourself.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <a href="#" class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="20" height="20"><use href="#ico-hand" /></svg>
+            </span>
+            <span>Only<span class="brand-accent">Hands</span></span>
+          </a>
+          <p class="footer-disclaimer">
+            OnlyHands is a lighthearted parody &amp; comedy website. No real payments are processed and no real-world services are dispatched. Please keep your actual hands to yourself and use them for high-fives only.
+          </p>
+        </div>
+        <div style="display: flex; gap: 1.5rem; font-size: 0.9rem; font-weight: 600;">
+          <a href="#menu">Hand Menu</a>
+          <a href="#simulator">Simulator</a>
+          <a href="#throwers">Throwers</a>
+          <a href="#order">Order Builder</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 OnlyHands Satire Labs Inc. All Lefts &amp; Rights Reserved.</span>
+        <span>Built for laughs • Zero actual slaps</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Dispatch Tracker Modal -->
+  <div class="modal-backdrop" id="dispatchModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close modal">✕</button>
+      <div class="pill-badge" style="margin-bottom: 0.8rem;">
+        <span class="pill-dot"></span>
+        LIVE COMEDY DISPATCH <span id="modalOrderId" style="margin-left: 4px;">#OH-4092</span>
+      </div>
+      <h2 id="modalTitle" style="font-family: var(--font-display); font-size: 1.6rem; color: var(--blue-deep); margin-bottom: 0.3rem;">
+        Hands En Route!
+      </h2>
+      <p id="modalSub" style="font-size: 0.92rem; color: var(--ink-muted);"></p>
+
+      <ul class="tracker-steps" id="trackerSteps">
+        <li class="tracker-step" data-step="0"><svg width="18" height="18"><use href="#ico-check" /></svg> Order logged in the Petty Ledger</li>
+        <li class="tracker-step" data-step="1"><svg width="18" height="18"><use href="#ico-hand" /></svg> Specialist performing dramatic wrist stretches</li>
+        <li class="tracker-step" data-step="2"><svg width="18" height="18"><use href="#ico-glove" /></svg> Applying premium theatrical talcum powder</li>
+        <li class="tracker-step" data-step="3"><svg width="18" height="18"><use href="#ico-scooter" /></svg> En route (0.1 mi away • rehearsing catchphrase)</li>
+        <li class="tracker-step" data-step="4"><svg width="18" height="18"><use href="#ico-clap" /></svg> Comedy Hands Successfully Delivered!</li>
+      </ul>
+
+      <div class="cert-box" id="certBox"></div>
+
+      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+        <button type="button" class="btn btn-primary" id="copyCertBtn" style="flex: 1;">Copy Shareable Joke Receipt</button>
+        <button type="button" class="btn btn-secondary" id="doneModalBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js?v=2"></script>
+</body>
+</html>
